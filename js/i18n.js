@@ -8,6 +8,7 @@ class I18n {
         this.translations = {};
         this.supportedLanguages = ['ko', 'en', 'ja', 'zh', 'es', 'pt', 'id', 'tr', 'de', 'fr', 'hi', 'ru'];
         this.currentLang = this.detectLanguage();
+        document.documentElement.lang = this.currentLang;
         this.initialized = false;
     }
 
@@ -15,6 +16,14 @@ class I18n {
      * Detect language from localStorage or browser
      */
     detectLanguage() {
+        try {
+            const params = new URLSearchParams(window.location.search || '');
+            const urlLang = params.get('lang');
+            if (urlLang && this.supportedLanguages.includes(urlLang)) {
+                return urlLang;
+            }
+        } catch (error) {}
+
         // Check localStorage first
         const saved = localStorage.getItem('language');
         if (saved && this.supportedLanguages.includes(saved)) {
@@ -83,6 +92,7 @@ class I18n {
         await this.loadTranslations(lang);
         this.currentLang = lang;
         localStorage.setItem('language', lang);
+        document.documentElement.lang = lang;
 
         // Update all DOM elements with data-i18n attribute
         this.updateUI();
