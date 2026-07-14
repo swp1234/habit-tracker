@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="description" content="Habit Tracker on DopaBrain. Use this interactive page for quick brain training, personality insight, and shareable results.">
-    <meta name="dateModified" content="2026-07-07">
+    <meta name="dateModified" content="2026-07-15">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0f0f23">
     <meta name="description" data-i18n="meta.description">
@@ -183,6 +183,20 @@
                             <div class="stat-value"><span id="completion-rate">0</span>%</div>
                         </div>
                     </div>
+                    <div id="habit-result-panel" class="habit-result-panel hidden" aria-live="polite">
+                        <div class="habit-result-copy">
+                            <span class="result-kicker">Today plan</span>
+                            <h2>Your habit loop is ready</h2>
+                            <p id="habit-result-message">Pick one small action and mark it complete today.</p>
+                        </div>
+                        <div class="habit-result-actions">
+                            <button id="result-stats-btn" class="btn btn-secondary" type="button">View stats</button>
+                            <button id="result-share-btn" class="btn btn-primary" type="button">Share</button>
+                        </div>
+                        <div id="habit-result-ad" class="ad-slot habit-result-ad" data-ad-surface="habit_tracker_result_ad" data-loaded="false" aria-label="Sponsored">
+                            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3600813755953882" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -349,12 +363,17 @@
     </div>
 
     <script>
-        (adsbygoogle = window.adsbygoogle || []).push({});
+        if (window.location.protocol !== 'file:') {
+            window.adsbygoogle = window.adsbygoogle || [];
+            document.querySelectorAll('#ad-top ins.adsbygoogle, #ad-bottom ins.adsbygoogle').forEach(function () {
+                window.adsbygoogle.push({});
+            });
+        }
     </script>
 
     <!-- Service Worker Registration -->
     <script>
-        if ('serviceWorker' in navigator) {
+        if (window.location.protocol !== 'file:' && 'serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration failed:', err));
         }
     </script>

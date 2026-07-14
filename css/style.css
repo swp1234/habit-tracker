@@ -524,6 +524,49 @@ a:hover {
     color: var(--primary);
 }
 
+.habit-result-panel {
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-lg);
+    border: 1px solid rgba(46, 204, 113, 0.35);
+    border-radius: var(--radius-md);
+    background: rgba(46, 204, 113, 0.08);
+}
+
+.habit-result-copy {
+    display: grid;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-md);
+}
+
+.habit-result-copy h2 {
+    color: var(--text-primary);
+    font-size: var(--font-size-xl);
+}
+
+.habit-result-copy p {
+    color: var(--text-secondary);
+    max-width: 48rem;
+}
+
+.result-kicker {
+    color: var(--primary);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0;
+}
+
+.habit-result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.habit-result-ad {
+    margin: var(--spacing-md) 0 0;
+}
+
 .btn-add-habit {
     flex-shrink: 0;
 }

@@ -2,7 +2,7 @@
  * Service Worker - Offline Support and Caching
  */
 
-const CACHE_NAME = 'habit-tracker-v2';
+const CACHE_NAME = 'habit-tracker-v3';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',

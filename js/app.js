@@ -7,6 +7,10 @@ class HabitTracker {
         this.habits = [];
         this.completions = {}; // { 'habitId_YYYY-MM-DD': true/false }
         this._engagementFired = false; // GA4 engagement tracking
+        this.urlParams = this._getUrlParams();
+        this.entrySurface = this._getEntrySurface();
+        this.quickStartRequested = this._isEnabledParam('quick') || this._isEnabledParam('start');
+        this.resultPanelShown = false;
         this.quotes = [
             { text: "Success is the sum of small efforts repeated day in and day out.", author: "Robert Collier" },
             { text: "You are what you repeatedly do. Excellence, then, is not an act, but a habit.", author: "Aristotle" },
@@ -56,6 +60,7 @@ class HabitTracker {
             this.setupEventListeners();
             this.renderUI();
             this.showDailyQuote();
+            this.handleEntryRoute();
 
             // Show welcome onboarding for first-time users
             if (this.isFirstVisit) {
@@ -110,6 +115,18 @@ class HabitTracker {
         document.getElementById('close-modal').addEventListener('click', () => this.closeHabitModal());
         document.getElementById('habit-form').addEventListener('submit', (e) => this.saveHabit(e));
         document.getElementById('delete-btn').addEventListener('click', () => this.deleteHabit());
+        document.getElementById('result-stats-btn')?.addEventListener('click', () => {
+            this._fireEngagement();
+            this._track('habit_tracker_result_stats_click');
+            this.switchTab('stats');
+        });
+        document.getElementById('result-share-btn')?.addEventListener('click', () => {
+            this._fireEngagement();
+            this._track('habit_tracker_result_share_click');
+            if (typeof shareApp === 'function') {
+                shareApp();
+            }
+        });
 
         // Icon picker
         document.querySelectorAll('.icon-picker').forEach(picker => {
@@ -155,9 +172,7 @@ class HabitTracker {
     _fireEngagement() {
         if (this._engagementFired) return;
         this._engagementFired = true;
-        if (typeof gtag === 'function') {
-            gtag('event', 'engagement', { event_category: 'habit_tracker', event_label: 'first_interaction' });
-        }
+        this._track('engagement', { event_label: 'first_interaction' });
     }
 
     /**
@@ -171,6 +186,118 @@ class HabitTracker {
             }
         } catch (e) { /* ignore */ }
         return fallback || key;
+    }
+
+    _getUrlParams() {
+        try {
+            return new URLSearchParams(window.location.search || '');
+        } catch (e) {
+            return new URLSearchParams();
+        }
+    }
+
+    _isEnabledParam(name) {
+        const value = this.urlParams.get(name);
+        return value === '' || value === '1' || value === 'true' || value === 'yes';
+    }
+
+    _getEntrySurface() {
+        const raw = this.urlParams.get('surface') || this.urlParams.get('utm_content') || this.urlParams.get('utm_source') || 'direct';
+        return String(raw).replace(/[^\w.-]+/g, '_').slice(0, 80) || 'direct';
+    }
+
+    _track(eventName, params = {}) {
+        if (typeof gtag !== 'function') return;
+        gtag('event', eventName, {
+            event_category: 'habit_tracker',
+            entry_surface: this.entrySurface,
+            quick_start: this.quickStartRequested ? '1' : '0',
+            ...params
+        });
+    }
+
+    handleEntryRoute() {
+        this._track('habit_tracker_entry', { habit_count: this.habits.length });
+
+        if (!this.quickStartRequested) return;
+
+        if (this.habits.length === 0) {
+            this.addStarterHabit('quick_start');
+        }
+
+        this.switchTab('today');
+        this._track('habit_tracker_quick_start', { habit_count: this.habits.length });
+        this.showResultPanel('quick_start');
+
+        const panel = document.getElementById('habit-result-panel');
+        if (panel) {
+            setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150);
+        }
+    }
+
+    addStarterHabit(source) {
+        this.habits.push({
+            id: `starter-${Date.now()}`,
+            name: this._t('templates.water', 'Drink Water'),
+            icon: '?뮛',
+            category: 'health',
+            frequency: 'daily',
+            goal: 30,
+            createdAt: new Date().toISOString(),
+            source
+        });
+        this.saveData();
+        this._track('habit_tracker_habit_created', { source });
+    }
+
+    getCompletionSummary() {
+        const today = this.getDateString();
+        const total = this.habits.length;
+        const completed = this.habits.filter(h => this.completions[`${h.id}_${today}`]).length;
+        const rate = total > 0 ? Math.round((completed / total) * 100) : 0;
+        return { completed, total, rate };
+    }
+
+    showResultPanel(trigger) {
+        const panel = document.getElementById('habit-result-panel');
+        if (!panel) return;
+
+        const summary = this.getCompletionSummary();
+        const message = document.getElementById('habit-result-message');
+        if (message) {
+            if (summary.completed > 0) {
+                message.textContent = `${summary.completed}/${summary.total} habits complete today. Keep the streak alive.`;
+            } else {
+                message.textContent = `Your ${summary.total || 1}-habit starter plan is ready. Complete one action today.`;
+            }
+        }
+
+        panel.classList.remove('hidden');
+        this._track('habit_tracker_result_view', {
+            trigger,
+            completed_count: summary.completed,
+            habit_count: summary.total,
+            completion_rate: summary.rate
+        });
+        this.loadResultAd(trigger);
+        this.resultPanelShown = true;
+    }
+
+    loadResultAd(trigger) {
+        const ad = document.getElementById('habit-result-ad');
+        if (!ad || ad.dataset.loaded === 'true') return;
+
+        ad.dataset.loaded = 'true';
+        this._track('habit_tracker_result_ad_impression', { trigger });
+
+        if (window.location.protocol === 'file:') return;
+
+        try {
+            window.adsbygoogle = window.adsbygoogle || [];
+            window.adsbygoogle.push({});
+        } catch (e) {
+            ad.dataset.loaded = 'error';
+        }
     }
 
     /**
@@ -289,6 +416,7 @@ class HabitTracker {
      */
     saveHabit(e) {
         e.preventDefault();
+        const wasEditing = Boolean(this.currentEditingId);
         const name = document.getElementById('habit-name').value.trim();
         const icon = document.getElementById('habit-icon').value;
         const category = document.getElementById('habit-category').value;
@@ -297,7 +425,7 @@ class HabitTracker {
 
         if (!name) return alert(this._t('habit.enterName') || 'Please enter a habit name');
 
-        if (this.currentEditingId) {
+        if (wasEditing) {
             const habit = this.habits.find(h => h.id === this.currentEditingId);
             if (habit) {
                 habit.name = name;
@@ -307,7 +435,7 @@ class HabitTracker {
                 habit.goal = goal;
             }
         } else {
-            if(typeof gtag!=='undefined') gtag('event','add_habit');
+            this._track('add_habit');
             this.habits.push({
                 id: Date.now().toString(),
                 name,
@@ -317,11 +445,15 @@ class HabitTracker {
                 goal,
                 createdAt: new Date().toISOString()
             });
+            this._track('habit_tracker_habit_created', { source: 'manual' });
         }
 
         this.saveData();
         this.closeHabitModal();
         this.renderUI();
+        if (!wasEditing) {
+            this.showResultPanel('habit_created');
+        }
     }
 
     /**
@@ -349,7 +481,10 @@ class HabitTracker {
         const today = this.getDateString();
         const key = `${habitId}_${today}`;
         this.completions[key] = !this.completions[key];
-        if(this.completions[key] && typeof gtag!=='undefined') gtag('event','complete_habit');
+        if (this.completions[key]) {
+            this._track('complete_habit');
+            this._track('habit_tracker_first_completion', this.getCompletionSummary());
+        }
         this.saveData();
 
         // Auto-dismiss onboarding after first completion
@@ -358,6 +493,9 @@ class HabitTracker {
         }
 
         this.renderUI();
+        if (this.completions[key]) {
+            this.showResultPanel('first_completion');
+        }
     }
 
     /**
@@ -601,6 +739,8 @@ class HabitTracker {
         });
         this.saveData();
         this.renderHabitsTab();
+        this._track('habit_tracker_habit_created', { source: 'template', template_name: templateName });
+        this.showResultPanel('template_created');
     }
 
     /**

@@ -49,6 +49,10 @@ class I18n {
         }
 
         try {
+            if (window.location.protocol === 'file:') {
+                this.translations[lang] = {};
+                return this.translations[lang];
+            }
             const response = await fetch(`js/locales/${lang}.json`);
             if (!response.ok) throw new Error(`Failed to load ${lang}`);
             this.translations[lang] = await response.json();
