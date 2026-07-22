@@ -10,6 +10,7 @@ class HabitTracker {
         this.urlParams = this._getUrlParams();
         this.entrySurface = this._getEntrySurface();
         this.quickStartRequested = this._isEnabledParam('quick') || this._isEnabledParam('start');
+        this.quickFormActive = false;
         this.resultPanelShown = false;
         this.quotes = [
             { text: "Success is the sum of small efforts repeated day in and day out.", author: "Robert Collier" },
@@ -63,7 +64,7 @@ class HabitTracker {
             this.handleEntryRoute();
 
             // Show welcome onboarding for first-time users
-            if (this.isFirstVisit) {
+            if (this.isFirstVisit && !this.quickStartRequested) {
                 this.showWelcomeOnboarding();
             }
 
@@ -221,18 +222,61 @@ class HabitTracker {
 
         if (!this.quickStartRequested) return;
 
-        if (this.habits.length === 0) {
-            this.addStarterHabit('quick_start');
+        const realHabits = this.habits.filter(habit => !habit.isSample);
+        if (realHabits.length === 0) {
+            // Demo habits should not block a visitor who explicitly asked to create one.
+            // Remove samples only; never replace habits the visitor created themselves.
+            if (this.habits.length > 0) {
+                this.habits = [];
+                this.saveData();
+                this.renderUI();
+            }
+
+            this.switchTab('habits');
+            this.currentEditingId = null;
+            this.openHabitModal();
+            this.prefillQuickHabit();
+            this._track('habit_tracker_quick_form_view', {
+                habit_template: this.urlParams.get('habit') || 'water',
+                goal_days: Number(document.getElementById('habit-goal').value)
+            });
+            return;
         }
 
         this.switchTab('today');
-        this._track('habit_tracker_quick_start', { habit_count: this.habits.length });
+        this._track('habit_tracker_quick_start', { habit_count: realHabits.length, mode: 'returning' });
         this.showResultPanel('quick_start');
 
         const panel = document.getElementById('habit-result-panel');
         if (panel) {
             setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150);
         }
+    }
+
+    prefillQuickHabit() {
+        const presets = {
+            water: { key: 'water', icon: '💧', category: 'health' },
+            reading: { key: 'reading', icon: '📚', category: 'learning' },
+            exercise: { key: 'exercise', icon: '🏃', category: 'exercise' }
+        };
+        const requested = this.urlParams.get('habit') || 'water';
+        const preset = presets[requested] || presets.water;
+        const requestedGoal = Number.parseInt(this.urlParams.get('goal'), 10);
+        const goal = Number.isFinite(requestedGoal) ? Math.min(30, Math.max(1, requestedGoal)) : 7;
+        const localizedName = this._t(`templates.${preset.key}`, preset.key)
+            .replace(/^[^\p{L}\p{N}]+/u, '')
+            .trim();
+
+        document.getElementById('habit-name').value = localizedName;
+        document.getElementById('habit-icon').value = preset.icon;
+        document.getElementById('habit-category').value = preset.category;
+        document.getElementById('habit-frequency').value = 'daily';
+        document.getElementById('habit-goal').value = goal;
+        document.querySelectorAll('#icon-picker [value]').forEach(button => button.classList.remove('selected'));
+        document.querySelector(`#icon-picker [value="${preset.icon}"]`)?.classList.add('selected');
+        this.quickFormActive = true;
+        document.getElementById('habit-name').focus();
+        document.getElementById('habit-name').select();
     }
 
     addStarterHabit(source) {
@@ -409,6 +453,7 @@ class HabitTracker {
     closeHabitModal() {
         document.getElementById('habit-modal').classList.add('hidden');
         this.currentEditingId = null;
+        this.quickFormActive = false;
     }
 
     /**
@@ -417,6 +462,7 @@ class HabitTracker {
     saveHabit(e) {
         e.preventDefault();
         const wasEditing = Boolean(this.currentEditingId);
+        const creationSource = this.quickFormActive ? 'quick_start' : 'manual';
         const name = document.getElementById('habit-name').value.trim();
         const icon = document.getElementById('habit-icon').value;
         const category = document.getElementById('habit-category').value;
@@ -445,14 +491,18 @@ class HabitTracker {
                 goal,
                 createdAt: new Date().toISOString()
             });
-            this._track('habit_tracker_habit_created', { source: 'manual' });
+            this._track('habit_tracker_habit_created', { source: creationSource });
         }
 
         this.saveData();
         this.closeHabitModal();
         this.renderUI();
         if (!wasEditing) {
-            this.showResultPanel('habit_created');
+            if (creationSource === 'quick_start') {
+                this.switchTab('today');
+                this._track('habit_tracker_quick_start', { habit_count: this.habits.length, mode: 'created' });
+            }
+            this.showResultPanel(creationSource === 'quick_start' ? 'quick_habit_created' : 'habit_created');
         }
     }
 
