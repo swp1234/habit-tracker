@@ -61,11 +61,6 @@
     "weekly": "Haftada 3 Gün",
     "custom": "Özel"
   },
-  "premium": {
-    "title": "Yapay Zeka Alışkanlık Analizi",
-    "description": "Alışkanlık modellerinizin yapay zeka analizini açmak için bir reklam izleyin",
-    "watchad": "📺 Reklam İzle"
-  },
   "templates": {
     "water": "💧 Su İçin",
     "exercise": "🏃 Egzersiz",
@@ -83,12 +78,6 @@
     "early": "Erken Kuş",
     "consistent": "Tutarlı Savaşçı",
     "allstar": "Yıldız Oyuncu"
-  },
-  "analysis": {
-    "pattern": "Desen Analizi",
-    "recommendation": "Tavsiye",
-    "insight": "İçgörü",
-    "consistency": "Tutarlılık"
   },
   "habit": {
     "placeholder": "Ör: Sabah egzersizi",
@@ -124,7 +113,7 @@
     "q2": "Isı haritası nedir?",
     "a2": "Isı haritası, alışkanlık tamamlama yoğunluğunu gösteren GitHub tarzı yıllık görselleştirmedir.",
     "q3": "Verilerim güvende mi?",
-    "a3": "Evet, tüm veriler LocalStorage'da saklanır ve sunucuya gönderilmez.",
+    "a3": "Alışkanlık adları ve tamamlanma kayıtları bu tarayıcıda kalır ve analiz etkinliklerine eklenmez.",
     "q4": "Rozetleri nasıl kazanırım?",
     "a4": "Alışkanlıkları sürekli tamamladıkça rozetler otomatik kazanılır.",
     "q5": "Bu uygulama ücretsiz mi?",

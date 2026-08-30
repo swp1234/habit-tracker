@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="Habit Tracker on DopaBrain. Use this interactive page for quick brain training, personality insight, and shareable results.">
-    <meta name="dateModified" content="2026-07-22">
+    <meta name="dateModified" content="2026-08-30">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0f0f23">
-    <meta name="description" data-i18n="meta.description">
+    <meta name="description" content="Private, browser-based habit tracker with daily check-ins, statistics, and a 12-language interface.">
     <meta name="keywords" content="습관, 추적기, 생산성, 목표, 습관 형성">
 
     <!-- AdSense -->
@@ -19,7 +18,6 @@
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
         gtag('config', 'G-J8GSWM40TV');
-        setTimeout(function(){gtag('event','page_engage',{event_category:'habit_tracker',engagement_time_msec:5000})},5000);
     </script>
 
     <!-- Open Graph Tags -->
@@ -28,18 +26,18 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dopabrain.com/habit-tracker/">
     <link rel="canonical" href="https://dopabrain.com/habit-tracker/">
-    <link rel="alternate" hreflang="ko" href="https://dopabrain.com/habit-tracker/">
-    <link rel="alternate" hreflang="en" href="https://dopabrain.com/habit-tracker/">
-    <link rel="alternate" hreflang="zh" href="https://dopabrain.com/habit-tracker/">
-    <link rel="alternate" hreflang="hi" href="https://dopabrain.com/habit-tracker/">
-    <link rel="alternate" hreflang="ru" href="https://dopabrain.com/habit-tracker/">
-    <link rel="alternate" hreflang="ja" href="https://dopabrain.com/habit-tracker/">
-    <link rel="alternate" hreflang="es" href="https://dopabrain.com/habit-tracker/">
-    <link rel="alternate" hreflang="pt" href="https://dopabrain.com/habit-tracker/">
-    <link rel="alternate" hreflang="id" href="https://dopabrain.com/habit-tracker/">
-    <link rel="alternate" hreflang="tr" href="https://dopabrain.com/habit-tracker/">
-    <link rel="alternate" hreflang="de" href="https://dopabrain.com/habit-tracker/">
-    <link rel="alternate" hreflang="fr" href="https://dopabrain.com/habit-tracker/">
+    <link rel="alternate" hreflang="ko" href="https://dopabrain.com/habit-tracker/?lang=ko">
+    <link rel="alternate" hreflang="en" href="https://dopabrain.com/habit-tracker/?lang=en">
+    <link rel="alternate" hreflang="zh" href="https://dopabrain.com/habit-tracker/?lang=zh">
+    <link rel="alternate" hreflang="hi" href="https://dopabrain.com/habit-tracker/?lang=hi">
+    <link rel="alternate" hreflang="ru" href="https://dopabrain.com/habit-tracker/?lang=ru">
+    <link rel="alternate" hreflang="ja" href="https://dopabrain.com/habit-tracker/?lang=ja">
+    <link rel="alternate" hreflang="es" href="https://dopabrain.com/habit-tracker/?lang=es">
+    <link rel="alternate" hreflang="pt" href="https://dopabrain.com/habit-tracker/?lang=pt">
+    <link rel="alternate" hreflang="id" href="https://dopabrain.com/habit-tracker/?lang=id">
+    <link rel="alternate" hreflang="tr" href="https://dopabrain.com/habit-tracker/?lang=tr">
+    <link rel="alternate" hreflang="de" href="https://dopabrain.com/habit-tracker/?lang=de">
+    <link rel="alternate" hreflang="fr" href="https://dopabrain.com/habit-tracker/?lang=fr">
     <link rel="alternate" hreflang="x-default" href="https://dopabrain.com/habit-tracker/">
     <meta property="og:image" content="https://dopabrain.com/portal/img/og/habit-tracker.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -64,9 +62,9 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "How many habits can I add?", "acceptedAnswer": { "@type": "Answer", "text": "Unlimited. You can add and track as many habits as you want." }},
+        { "@type": "Question", "name": "How many habits can I add?", "acceptedAnswer": { "@type": "Answer", "text": "The app sets no fixed habit limit, but available browser storage is finite." }},
         { "@type": "Question", "name": "What is the heatmap?", "acceptedAnswer": { "@type": "Answer", "text": "The heatmap is a GitHub-style annual visualization showing your habit completion intensity for each day using color gradients. See your patterns at a glance." }},
-        { "@type": "Question", "name": "Is my data safe?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, all data is stored in your browser's LocalStorage and never sent to any server. Your data stays completely private." }},
+        { "@type": "Question", "name": "Is my data safe?", "acceptedAnswer": { "@type": "Answer", "text": "Habit names and completion records stay in this browser and are not included in analytics events." }},
         { "@type": "Question", "name": "How do I earn badges?", "acceptedAnswer": { "@type": "Answer", "text": "Badges are earned automatically as you complete habits consistently. Reach milestones like 7-day, 30-day, and 100-day streaks to unlock achievement badges." }},
         { "@type": "Question", "name": "Is this app free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, all features are completely free. Enjoy unlimited habit tracking, statistics, heatmap, and badges at no cost." }}
       ]
@@ -87,13 +85,6 @@
             "price": "0"
         }
     ,
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.3",
-        "ratingCount": "780",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "publisher": {
         "@type": "Organization",
         "name": "DopaBrain",
@@ -105,7 +96,7 @@
     <title data-i18n="app.title">Habit Tracker</title>
     <style>
         .social-share-section { text-align: center; margin: 16px 0 24px; padding: 0 16px; }
-        .share-btn { background: var(--primary-color, #7c3aed); color: white; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; margin: 4px; transition: opacity 0.2s, transform 0.2s; }
+        .share-btn { min-height: 44px; background: var(--primary-color, #7c3aed); color: white; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; margin: 4px; transition: opacity 0.2s, transform 0.2s; }
         .share-btn:hover { opacity: 0.85; transform: translateY(-1px); }
         .twitter-btn { background: #1da1f2; }
     </style>
@@ -114,7 +105,7 @@
     <link rel="apple-touch-icon" href="icon-192.svg">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-habit-tracker-contract="2026-08-30">
     <a href="#main-content" class="skip-link" data-i18n="accessibility.skipToMain">Skip to main content</a>
     <div class="app-loader" id="app-loader">
         <div class="loader-spinner"></div>
@@ -185,16 +176,13 @@
                     </div>
                     <div id="habit-result-panel" class="habit-result-panel hidden" aria-live="polite">
                         <div class="habit-result-copy">
-                            <span class="result-kicker">Today plan</span>
-                            <h2>Your habit loop is ready</h2>
+                            <span class="result-kicker" data-i18n="result.kicker">Today plan</span>
+                            <h2 data-i18n="result.title">Your habit loop is ready</h2>
                             <p id="habit-result-message">Pick one small action and mark it complete today.</p>
                         </div>
                         <div class="habit-result-actions">
-                            <button id="result-stats-btn" class="btn btn-secondary" type="button">View stats</button>
-                            <button id="result-share-btn" class="btn btn-primary" type="button">Share</button>
-                        </div>
-                        <div id="habit-result-ad" class="ad-slot habit-result-ad" data-ad-surface="habit_tracker_result_ad" data-loaded="false" aria-label="Sponsored">
-                            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3600813755953882" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                            <button id="result-stats-btn" class="btn btn-secondary" type="button" data-i18n="result.stats">View stats</button>
+                            <button id="result-share-btn" class="btn btn-primary" type="button" data-i18n="result.share">Share</button>
                         </div>
                     </div>
                 </div>
@@ -334,43 +322,6 @@
         </div>
     </div>
 
-    <!-- Premium Modal -->
-    <div id="premium-modal" class="modal hidden">
-        <div class="modal-content premium-modal">
-            <div class="modal-header">
-                <h2 data-i18n="premium.title">AI Habit Analysis</h2>
-                <button class="btn-close" id="close-premium">&times;</button>
-            </div>
-            <div class="premium-content">
-                <p data-i18n="premium.description">Watch an ad to unlock AI analysis of your habits</p>
-                <div id="premium-result" class="premium-result hidden">
-                    <!-- Filled after ad -->
-                </div>
-                <button id="watch-ad-btn" class="btn btn-primary" data-i18n="premium.watchad">📺 Watch Ad</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Ad Slots -->
-    <div id="ad-top" class="ad-slot" style="min-height: 60px;">
-        <!-- Google AdSense Banner -->
-        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3600813755953882" data-ad-slot="auto" data-ad-format="horizontal"></ins>
-    </div>
-
-    <div id="ad-bottom" class="ad-slot" style="min-height: 60px;">
-        <!-- Google AdSense Banner -->
-        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3600813755953882" data-ad-slot="auto" data-ad-format="horizontal"></ins>
-    </div>
-
-    <script>
-        if (window.location.protocol !== 'file:') {
-            window.adsbygoogle = window.adsbygoogle || [];
-            document.querySelectorAll('#ad-top ins.adsbygoogle, #ad-bottom ins.adsbygoogle').forEach(function () {
-                window.adsbygoogle.push({});
-            });
-        }
-    </script>
-
     <!-- Service Worker Registration -->
     <script>
         if (window.location.protocol !== 'file:' && 'serviceWorker' in navigator) {
@@ -383,21 +334,28 @@
     <script src="js/app.js"></script>
 
     <script>
-        function shareApp() {
+        async function shareApp(surface) {
             const url = window.location.href;
             const title = document.title;
+            if (window.app) window.app.trackShareIntent(surface || 'footer');
             if (navigator.share) {
-                navigator.share({ title, url }).catch(() => {});
+                try {
+                    await navigator.share({ title, url });
+                    if (window.app) window.app.trackShareSuccess('web_share');
+                } catch (error) {}
             } else {
                 navigator.clipboard.writeText(url).then(() => {
                     typeof showToast === 'function' ? showToast('링크 복사됨!') : alert('링크가 복사되었습니다!');
+                    if (window.app) window.app.trackShareSuccess('clipboard');
                 }).catch(() => { prompt('Copy:', url); });
             }
         }
-        function shareTwitter() {
+        function shareTwitter(surface) {
             const url = encodeURIComponent(window.location.href);
             const text = encodeURIComponent(document.title + ' - DopaBrain');
-            window.open('https://twitter.com/intent/tweet?url=' + url + '&text=' + text, '_blank');
+            if (window.app) window.app.trackShareIntent(surface || 'footer_twitter');
+            const opened = window.open('https://twitter.com/intent/tweet?url=' + url + '&text=' + text, '_blank');
+            if (opened && window.app) window.app.trackShareSuccess('twitter');
         }
     </script>
 
@@ -412,11 +370,11 @@
     <!-- FAQ Section -->
     <section style="max-width:640px;margin:24px auto;padding:0 16px;">
       <h2 data-i18n="faq.title" style="font-size:20px;margin-bottom:16px;">Frequently Asked Questions</h2>
-      <details style="margin-bottom:10px;"><summary data-i18n="faq.q1" style="cursor:pointer;font-weight:600;padding:10px 0;">How many habits can I add?</summary><p data-i18n="faq.a1" style="padding:8px 0 12px 16px;opacity:0.8;font-size:14px;line-height:1.6;">Unlimited. You can add and track as many habits as you want.</p></details>
+      <details style="margin-bottom:10px;"><summary data-i18n="faq.q1" style="cursor:pointer;font-weight:600;padding:10px 0;">How many habits can I add?</summary><p data-i18n="faq.a1" style="padding:8px 0 12px 16px;opacity:0.8;font-size:14px;line-height:1.6;">The app sets no fixed habit limit, but available browser storage is finite.</p></details>
       <details style="margin-bottom:10px;"><summary data-i18n="faq.q2" style="cursor:pointer;font-weight:600;padding:10px 0;">What is the heatmap?</summary><p data-i18n="faq.a2" style="padding:8px 0 12px 16px;opacity:0.8;font-size:14px;line-height:1.6;">A GitHub-style annual visualization showing your habit completion intensity for each day using color gradients.</p></details>
-      <details style="margin-bottom:10px;"><summary data-i18n="faq.q3" style="cursor:pointer;font-weight:600;padding:10px 0;">Is my data safe?</summary><p data-i18n="faq.a3" style="padding:8px 0 12px 16px;opacity:0.8;font-size:14px;line-height:1.6;">Yes, all data is stored in your browser's LocalStorage and never sent to any server.</p></details>
+      <details style="margin-bottom:10px;"><summary data-i18n="faq.q3" style="cursor:pointer;font-weight:600;padding:10px 0;">Is my data safe?</summary><p data-i18n="faq.a3" style="padding:8px 0 12px 16px;opacity:0.8;font-size:14px;line-height:1.6;">Habit names and completion records stay in this browser and are not included in analytics events.</p></details>
       <details style="margin-bottom:10px;"><summary data-i18n="faq.q4" style="cursor:pointer;font-weight:600;padding:10px 0;">How do I earn badges?</summary><p data-i18n="faq.a4" style="padding:8px 0 12px 16px;opacity:0.8;font-size:14px;line-height:1.6;">Badges are earned automatically by completing habits consistently. Reach milestones like 7-day, 30-day, and 100-day streaks.</p></details>
-      <details style="margin-bottom:10px;"><summary data-i18n="faq.q5" style="cursor:pointer;font-weight:600;padding:10px 0;">Is this app free?</summary><p data-i18n="faq.a5" style="padding:8px 0 12px 16px;opacity:0.8;font-size:14px;line-height:1.6;">Yes, all features are completely free. Unlimited habit tracking, statistics, heatmap, and badges at no cost.</p></details>
+      <details style="margin-bottom:10px;"><summary data-i18n="faq.q5" style="cursor:pointer;font-weight:600;padding:10px 0;">Is this app free?</summary><p data-i18n="faq.a5" style="padding:8px 0 12px 16px;opacity:0.8;font-size:14px;line-height:1.6;">Yes. The current tracker features are available without payment.</p></details>
     </section>
 
     <div style="max-width:420px;margin:20px auto;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1);">

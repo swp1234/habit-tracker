@@ -6,23 +6,17 @@ class HabitTracker {
     constructor() {
         this.habits = [];
         this.completions = {}; // { 'habitId_YYYY-MM-DD': true/false }
-        this._engagementFired = false; // GA4 engagement tracking
+        this.trackedStages = new Set();
         this.urlParams = this._getUrlParams();
         this.entrySurface = this._getEntrySurface();
         this.quickStartRequested = this._isEnabledParam('quick') || this._isEnabledParam('start');
         this.quickFormActive = false;
         this.resultPanelShown = false;
         this.quotes = [
-            { text: "Success is the sum of small efforts repeated day in and day out.", author: "Robert Collier" },
-            { text: "You are what you repeatedly do. Excellence, then, is not an act, but a habit.", author: "Aristotle" },
-            { text: "The secret of your success is determined by your daily habits.", author: "Unknown" },
-            { text: "Don't watch the clock; do what it does. Keep going.", author: "Sam Levenson" },
-            { text: "Excellence is not a destination; it is a continuous journey.", author: "Unknown" },
-            { text: "Start where you are, use what you have, do what you can.", author: "Arthur Ashe" },
-            { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
-            { text: "Your limitation—it's only your imagination. Push beyond.", author: "Unknown" },
-            { text: "Great things never came from comfort zones.", author: "Unknown" },
-            { text: "Dream bigger. Do bigger.", author: "Unknown" }
+            { text: "Choose one action small enough to repeat today.", author: "" },
+            { text: "A missed day is a record, not a verdict.", author: "" },
+            { text: "Keep the cue stable; adjust the action when it feels too large.", author: "" },
+            { text: "Review the pattern after several entries, not after one day.", author: "" }
         ];
         this.templates = [
             { name: 'water', icon: '💧', category: 'health' },
@@ -92,21 +86,18 @@ class HabitTracker {
         // Tab switching
         document.querySelectorAll('.tab-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
-                this._fireEngagement();
                 this.switchTab(e.target.dataset.tab);
             });
         });
 
         // Add habit buttons (Habits tab + Today tab)
         document.getElementById('add-habit-btn').addEventListener('click', () => {
-            this._fireEngagement();
             this.currentEditingId = null;
             this.openHabitModal();
         });
         const addHabitTodayBtn = document.getElementById('add-habit-today-btn');
         if (addHabitTodayBtn) {
             addHabitTodayBtn.addEventListener('click', () => {
-                this._fireEngagement();
                 this.currentEditingId = null;
                 this.openHabitModal();
             });
@@ -117,15 +108,12 @@ class HabitTracker {
         document.getElementById('habit-form').addEventListener('submit', (e) => this.saveHabit(e));
         document.getElementById('delete-btn').addEventListener('click', () => this.deleteHabit());
         document.getElementById('result-stats-btn')?.addEventListener('click', () => {
-            this._fireEngagement();
             this._track('habit_tracker_result_stats_click');
             this.switchTab('stats');
         });
         document.getElementById('result-share-btn')?.addEventListener('click', () => {
-            this._fireEngagement();
-            this._track('habit_tracker_result_share_click');
             if (typeof shareApp === 'function') {
-                shareApp();
+                shareApp('result');
             }
         });
 
@@ -151,11 +139,6 @@ class HabitTracker {
         // Theme toggle
         document.getElementById('theme-toggle').addEventListener('click', () => this.toggleTheme());
 
-        // Premium modal
-        document.getElementById('close-premium')?.addEventListener('click', () => {
-            document.getElementById('premium-modal').classList.add('hidden');
-        });
-
         // Click outside to close modals
         document.addEventListener('click', (e) => {
             const habitModal = document.getElementById('habit-modal');
@@ -165,15 +148,6 @@ class HabitTracker {
                 this.closeHabitModal();
             }
         });
-    }
-
-    /**
-     * Fire GA4 engagement event on first interaction to reduce bounce rate
-     */
-    _fireEngagement() {
-        if (this._engagementFired) return;
-        this._engagementFired = true;
-        this._track('engagement', { event_label: 'first_interaction' });
     }
 
     /**
@@ -187,6 +161,15 @@ class HabitTracker {
             }
         } catch (e) { /* ignore */ }
         return fallback || key;
+    }
+
+    escapeHtml(value) {
+        return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
     }
 
     _getUrlParams() {
@@ -203,8 +186,8 @@ class HabitTracker {
     }
 
     _getEntrySurface() {
-        const raw = this.urlParams.get('surface') || this.urlParams.get('utm_content') || this.urlParams.get('utm_source') || 'direct';
-        return String(raw).replace(/[^\w.-]+/g, '_').slice(0, 80) || 'direct';
+        const raw = this.urlParams.get('surface') || 'direct';
+        return ['zh_habit_tracker_primary', 'zh_habit_tracker_quick'].includes(raw) ? raw : 'direct';
     }
 
     _track(eventName, params = {}) {
@@ -217,8 +200,22 @@ class HabitTracker {
         });
     }
 
+    _trackStage(eventName, params = {}) {
+        if (this.trackedStages.has(eventName)) return;
+        this.trackedStages.add(eventName);
+        this._track(eventName, params);
+    }
+
+    trackShareIntent(surface) {
+        this._trackStage('habit_tracker_share_click', { interaction_surface: surface });
+    }
+
+    trackShareSuccess(method) {
+        this._trackStage('share', { method, content_type: 'habit_tracker' });
+    }
+
     handleEntryRoute() {
-        this._track('habit_tracker_entry', { habit_count: this.habits.length });
+        this._trackStage('habit_tracker_view');
 
         if (!this.quickStartRequested) return;
 
@@ -236,15 +233,12 @@ class HabitTracker {
             this.currentEditingId = null;
             this.openHabitModal();
             this.prefillQuickHabit();
-            this._track('habit_tracker_quick_form_view', {
-                habit_template: this.urlParams.get('habit') || 'water',
-                goal_days: Number(document.getElementById('habit-goal').value)
-            });
+            this._trackStage('habit_tracker_quick_form_view');
             return;
         }
 
         this.switchTab('today');
-        this._track('habit_tracker_quick_start', { habit_count: realHabits.length, mode: 'returning' });
+        this._trackStage('habit_tracker_quick_start', { entry_mode: 'returning' });
         this.showResultPanel('quick_start');
 
         const panel = document.getElementById('habit-result-panel');
@@ -291,7 +285,7 @@ class HabitTracker {
             source
         });
         this.saveData();
-        this._track('habit_tracker_habit_created', { source });
+        this._trackStage('habit_tracker_habit_created', { creation_source: source });
     }
 
     getCompletionSummary() {
@@ -310,38 +304,17 @@ class HabitTracker {
         const message = document.getElementById('habit-result-message');
         if (message) {
             if (summary.completed > 0) {
-                message.textContent = `${summary.completed}/${summary.total} habits complete today. Keep the streak alive.`;
+                message.textContent = this._t('result.complete', '{completed}/{total} habits complete today. Continue when ready.')
+                    .replace('{completed}', summary.completed)
+                    .replace('{total}', summary.total);
             } else {
-                message.textContent = `Your ${summary.total || 1}-habit starter plan is ready. Complete one action today.`;
+                message.textContent = this._t('result.ready', 'Your starter plan is ready. Complete one action today.');
             }
         }
 
         panel.classList.remove('hidden');
-        this._track('habit_tracker_result_view', {
-            trigger,
-            completed_count: summary.completed,
-            habit_count: summary.total,
-            completion_rate: summary.rate
-        });
-        this.loadResultAd(trigger);
+        this._trackStage('habit_tracker_result_view', { result_stage: trigger });
         this.resultPanelShown = true;
-    }
-
-    loadResultAd(trigger) {
-        const ad = document.getElementById('habit-result-ad');
-        if (!ad || ad.dataset.loaded === 'true') return;
-
-        ad.dataset.loaded = 'true';
-        this._track('habit_tracker_result_ad_impression', { trigger });
-
-        if (window.location.protocol === 'file:') return;
-
-        try {
-            window.adsbygoogle = window.adsbygoogle || [];
-            window.adsbygoogle.push({});
-        } catch (e) {
-            ad.dataset.loaded = 'error';
-        }
     }
 
     /**
@@ -481,7 +454,6 @@ class HabitTracker {
                 habit.goal = goal;
             }
         } else {
-            this._track('add_habit');
             this.habits.push({
                 id: Date.now().toString(),
                 name,
@@ -491,7 +463,7 @@ class HabitTracker {
                 goal,
                 createdAt: new Date().toISOString()
             });
-            this._track('habit_tracker_habit_created', { source: creationSource });
+            this._trackStage('habit_tracker_habit_created', { creation_source: creationSource });
         }
 
         this.saveData();
@@ -500,7 +472,7 @@ class HabitTracker {
         if (!wasEditing) {
             if (creationSource === 'quick_start') {
                 this.switchTab('today');
-                this._track('habit_tracker_quick_start', { habit_count: this.habits.length, mode: 'created' });
+                this._trackStage('habit_tracker_quick_start', { entry_mode: 'created' });
             }
             this.showResultPanel(creationSource === 'quick_start' ? 'quick_habit_created' : 'habit_created');
         }
@@ -527,13 +499,11 @@ class HabitTracker {
      * Toggle habit completion for today
      */
     toggleHabitCompletion(habitId) {
-        this._fireEngagement();
         const today = this.getDateString();
         const key = `${habitId}_${today}`;
         this.completions[key] = !this.completions[key];
         if (this.completions[key]) {
-            this._track('complete_habit');
-            this._track('habit_tracker_first_completion', this.getCompletionSummary());
+            this._trackStage('habit_tracker_first_completion');
         }
         this.saveData();
 
@@ -586,19 +556,19 @@ class HabitTracker {
      */
     showDailyQuote() {
         const today = this.getDateString();
-        const savedQuoteDate = localStorage.getItem('quoteDate');
+        const savedQuoteDate = localStorage.getItem('quoteDateV2');
 
         let quote;
         if (savedQuoteDate === today) {
-            quote = JSON.parse(localStorage.getItem('currentQuote'));
+            quote = JSON.parse(localStorage.getItem('currentQuoteV2'));
         } else {
             quote = this.quotes[Math.floor(Math.random() * this.quotes.length)];
-            localStorage.setItem('quoteDate', today);
-            localStorage.setItem('currentQuote', JSON.stringify(quote));
+            localStorage.setItem('quoteDateV2', today);
+            localStorage.setItem('currentQuoteV2', JSON.stringify(quote));
         }
 
-        document.getElementById('daily-quote').textContent = `"${quote.text}"`;
-        document.getElementById('quote-author').textContent = `— ${quote.author}`;
+        document.getElementById('daily-quote').textContent = quote.text;
+        document.getElementById('quote-author').textContent = quote.author;
     }
 
     /**
@@ -710,7 +680,7 @@ class HabitTracker {
                         ${isCompleted ? '✓' : ''}
                     </button>
                     <div class="habit-content">
-                        <div class="habit-name">${habit.icon} ${habit.name}</div>
+                        <div class="habit-name">${this.escapeHtml(habit.icon)} ${this.escapeHtml(habit.name)}</div>
                         <div class="habit-meta">${habit.category} • ${this._t(`form.${habit.frequency}`, habit.frequency)}</div>
                     </div>
                     <div class="habit-streak">
@@ -757,9 +727,9 @@ class HabitTracker {
             return `
                 <div class="habit-item">
                     <div class="habit-content">
-                        <div class="habit-name">${habit.icon} ${habit.name}</div>
+                        <div class="habit-name">${this.escapeHtml(habit.icon)} ${this.escapeHtml(habit.name)}</div>
                         <div class="habit-meta">
-                            ${habit.category} • ${this._t(`form.${habit.frequency}`, habit.frequency)} • ${this._t('form.goal', 'Goal')}: ${habit.goal}
+                            ${this.escapeHtml(habit.category)} • ${this.escapeHtml(this._t(`form.${habit.frequency}`, habit.frequency))} • ${this.escapeHtml(this._t('form.goal', 'Goal'))}: ${Number(habit.goal) || 0}
                         </div>
                     </div>
                     <div class="habit-streak">
@@ -767,7 +737,6 @@ class HabitTracker {
                     </div>
                     <div class="habit-actions">
                         <button onclick="app.editHabit('${habit.id}')" title="Edit">✏️</button>
-                        <button onclick="app.premiumAnalysis('${habit.id}')" title="AI Analysis">🤖</button>
                     </div>
                 </div>
             `;
@@ -789,7 +758,7 @@ class HabitTracker {
         });
         this.saveData();
         this.renderHabitsTab();
-        this._track('habit_tracker_habit_created', { source: 'template', template_name: templateName });
+        this._trackStage('habit_tracker_habit_created', { creation_source: 'template' });
         this.showResultPanel('template_created');
     }
 
@@ -799,56 +768,6 @@ class HabitTracker {
     editHabit(habitId) {
         this.currentEditingId = habitId;
         this.openHabitModal();
-    }
-
-    /**
-     * Premium analysis (watch ad)
-     */
-    premiumAnalysis(habitId) {
-        const modal = document.getElementById('premium-modal');
-        const result = document.getElementById('premium-result');
-        const watchBtn = document.getElementById('watch-ad-btn');
-
-        result.classList.add('hidden');
-        watchBtn.style.display = 'block';
-
-        watchBtn.onclick = () => {
-            watchBtn.style.display = 'none';
-            this.generateAnalysis(habitId);
-            result.classList.remove('hidden');
-        };
-
-        modal.classList.remove('hidden');
-    }
-
-    /**
-     * Generate AI habit analysis
-     */
-    generateAnalysis(habitId) {
-        const habit = this.habits.find(h => h.id === habitId);
-        const streak = this.getStreak(habitId);
-        const completedDays = Object.keys(this.completions).filter(k => k.startsWith(habitId) && this.completions[k]).length;
-
-        const analysis = `
-            <div class="analysis-item">
-                <strong>${this._t('analysis.consistency', 'Consistency')}</strong>
-                <p>${streak > 0 ? `Great! You have a ${streak}-day streak. Keep it up!` : 'Start building your streak!'}</p>
-            </div>
-            <div class="analysis-item">
-                <strong>${this._t('analysis.pattern', 'Pattern Analysis')}</strong>
-                <p>You've completed "${habit.name}" ${completedDays} times. You're on the right track!</p>
-            </div>
-            <div class="analysis-item">
-                <strong>${this._t('analysis.recommendation', 'Recommendation')}</strong>
-                <p>To succeed, try completing this habit at the same time each day. Consistency is key!</p>
-            </div>
-            <div class="analysis-item">
-                <strong>${this._t('analysis.insight', 'Insight')}</strong>
-                <p>Research shows it takes 21 days to form a habit. You're ${Math.min(completedDays, 21)} days in!</p>
-            </div>
-        `;
-
-        document.getElementById('premium-result').innerHTML = analysis;
     }
 
     /**
@@ -999,8 +918,8 @@ class HabitTracker {
     renderHeatmapTab() {
         // Populate habit selector
         const selector = document.getElementById('heatmap-habit');
-        selector.innerHTML = `<option value="">${this._t('habit.allHabits', 'All Habits')}</option>` + this.habits.map(h =>
-            `<option value="${h.id}">${h.icon} ${h.name}</option>`
+        selector.innerHTML = `<option value="">${this.escapeHtml(this._t('habit.allHabits', 'All Habits'))}</option>` + this.habits.map(h =>
+            `<option value="${this.escapeHtml(h.id)}">${this.escapeHtml(h.icon)} ${this.escapeHtml(h.name)}</option>`
         ).join('');
 
         this.generateHeatmap();
@@ -1141,6 +1060,7 @@ class HabitTracker {
 
 // Initialize app
 const app = new HabitTracker();
+window.app = app;
 
 // Load theme preference
 const savedTheme = localStorage.getItem('theme') || 'dark';

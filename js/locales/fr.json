@@ -61,11 +61,6 @@
     "weekly": "3x par Semaine",
     "custom": "Personnalisé"
   },
-  "premium": {
-    "title": "Analyse d'Habitude par IA",
-    "description": "Regardez une publicité pour déverrouiller l'analyse IA de vos modèles d'habitude",
-    "watchad": "📺 Regarder Publicité"
-  },
   "templates": {
     "water": "💧 Boire de l'Eau",
     "exercise": "🏃 Exercice",
@@ -83,12 +78,6 @@
     "early": "Lève-Tôt",
     "consistent": "Challenger Constant",
     "allstar": "Vedette"
-  },
-  "analysis": {
-    "pattern": "Analyse des Motifs",
-    "recommendation": "Recommandation",
-    "insight": "Aperçu",
-    "consistency": "Cohérence"
   },
   "habit": {
     "placeholder": "Ex: Exercice matinal",
@@ -124,7 +113,7 @@
     "q2": "Qu'est-ce que la carte thermique ?",
     "a2": "La carte thermique est une visualisation annuelle style GitHub montrant l'intensité de complétion.",
     "q3": "Mes données sont-elles en sécurité ?",
-    "a3": "Oui, toutes les données sont stockées dans le LocalStorage et jamais envoyées à un serveur.",
+    "a3": "Les noms d’habitudes et les validations restent dans ce navigateur et ne sont pas inclus dans les événements d’analyse.",
     "q4": "Comment gagner des badges ?",
     "a4": "Les badges sont gagnés automatiquement en complétant régulièrement vos habitudes.",
     "q5": "Cette application est-elle gratuite ?",

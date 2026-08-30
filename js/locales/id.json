@@ -61,11 +61,6 @@
     "weekly": "3x Seminggu",
     "custom": "Khusus"
   },
-  "premium": {
-    "title": "Analisis Kebiasaan AI",
-    "description": "Tonton iklan untuk membuka kunci analisis AI pola kebiasaan Anda",
-    "watchad": "📺 Tonton Iklan"
-  },
   "templates": {
     "water": "💧 Minum Air",
     "exercise": "🏃 Olahraga",
@@ -83,12 +78,6 @@
     "early": "Pengguna Pagi",
     "consistent": "Penantang Konsisten",
     "allstar": "Bintang Semua"
-  },
-  "analysis": {
-    "pattern": "Analisis Pola",
-    "recommendation": "Rekomendasi",
-    "insight": "Wawasan",
-    "consistency": "Konsistensi"
   },
   "habit": {
     "placeholder": "Contoh: Olahraga pagi",
@@ -124,7 +113,7 @@
     "q2": "Apa itu heatmap?",
     "a2": "Heatmap adalah visualisasi tahunan bergaya GitHub yang menunjukkan intensitas penyelesaian kebiasaan.",
     "q3": "Apakah data saya aman?",
-    "a3": "Ya, semua data disimpan di LocalStorage dan tidak pernah dikirim ke server.",
+    "a3": "Nama kebiasaan dan catatan penyelesaian tetap di browser ini dan tidak disertakan dalam peristiwa analitik.",
     "q4": "Bagaimana cara mendapatkan lencana?",
     "a4": "Lencana diperoleh otomatis saat menyelesaikan kebiasaan secara konsisten.",
     "q5": "Apakah aplikasi ini gratis?",

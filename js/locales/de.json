@@ -61,11 +61,6 @@
     "weekly": "3x Wöchentlich",
     "custom": "Benutzerdefiniert"
   },
-  "premium": {
-    "title": "KI-Gewohnheitsanalyse",
-    "description": "Sehen Sie sich eine Anzeige an, um die KI-Analyse Ihrer Gewohnheitsmuster freizuschalten",
-    "watchad": "📺 Anzeige Ansehen"
-  },
   "templates": {
     "water": "💧 Wasser Trinken",
     "exercise": "🏃 Bewegung",
@@ -83,12 +78,6 @@
     "early": "Frühaufsteher",
     "consistent": "Konsistenter Herausforderer",
     "allstar": "Allstar"
-  },
-  "analysis": {
-    "pattern": "Musteranalyse",
-    "recommendation": "Empfehlung",
-    "insight": "Einsicht",
-    "consistency": "Konsistenz"
   },
   "habit": {
     "placeholder": "z.B. Morgentraining",
@@ -124,7 +113,7 @@
     "q2": "Was ist die Heatmap?",
     "a2": "Die Heatmap ist eine GitHub-Style-Jahresvisualisierung der Gewohnheitsintensität.",
     "q3": "Sind meine Daten sicher?",
-    "a3": "Ja, alle Daten werden im LocalStorage gespeichert und niemals an einen Server gesendet.",
+    "a3": "Gewohnheitsnamen und Abschlussdaten bleiben in diesem Browser und werden nicht in Analyseereignisse aufgenommen.",
     "q4": "Wie verdiene ich Abzeichen?",
     "a4": "Abzeichen werden automatisch verdient, wenn Sie Gewohnheiten konsequent abschließen.",
     "q5": "Ist diese App kostenlos?",

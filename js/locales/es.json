@@ -61,11 +61,6 @@
     "weekly": "3 Veces a la Semana",
     "custom": "Personalizado"
   },
-  "premium": {
-    "title": "Análisis de Hábito con IA",
-    "description": "Mira un anuncio para desbloquear el análisis de IA de tus patrones de hábito",
-    "watchad": "📺 Ver Anuncio"
-  },
   "templates": {
     "water": "💧 Beber Agua",
     "exercise": "🏃 Ejercicio",
@@ -83,12 +78,6 @@
     "early": "Madrugador",
     "consistent": "Desafiante Consistente",
     "allstar": "Estrella Americana"
-  },
-  "analysis": {
-    "pattern": "Análisis de Patrones",
-    "recommendation": "Recomendación",
-    "insight": "Perspectiva",
-    "consistency": "Consistencia"
   },
   "habit": {
     "placeholder": "Ej: Ejercicio matutino",
@@ -124,7 +113,7 @@
     "q2": "¿Qué es el mapa de calor?",
     "a2": "El mapa de calor es una visualización anual estilo GitHub que muestra la intensidad de completado.",
     "q3": "¿Mis datos están seguros?",
-    "a3": "Sí, todos los datos se almacenan en LocalStorage y nunca se envían a ningún servidor.",
+    "a3": "Los nombres de hábitos y los registros de finalización permanecen en este navegador y no se incluyen en los eventos de analítica.",
     "q4": "¿Cómo gano insignias?",
     "a4": "Las insignias se ganan automáticamente al completar hábitos consistentemente.",
     "q5": "¿Esta app es gratis?",
