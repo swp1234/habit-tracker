@@ -1,8 +1,12 @@
 /* Skip link for accessibility */
 .skip-link {
     position: absolute;
-    top: -40px;
+    top: -100px;
     left: 0;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
     background: var(--primary, #6366f1);
     color: #fff;
     padding: 8px 16px;
