@@ -680,8 +680,8 @@ class HabitTracker {
                         ${isCompleted ? '✓' : ''}
                     </button>
                     <div class="habit-content">
-                        <div class="habit-name">${this.escapeHtml(habit.icon)} ${this.escapeHtml(habit.name)}</div>
-                        <div class="habit-meta">${habit.category} • ${this._t(`form.${habit.frequency}`, habit.frequency)}</div>
+                        <div class="habit-name">${this.escapeHtml(habit.name.startsWith(habit.icon) ? habit.name : `${habit.icon} ${habit.name}`)}</div>
+                        <div class="habit-meta">${this._t(`form.${habit.category}`, habit.category)} • ${this._t(`form.${habit.frequency}`, habit.frequency)}</div>
                     </div>
                     <div class="habit-streak">
                         ${streak > 0 ? `🔥 ${streak}` : ''}
@@ -727,9 +727,9 @@ class HabitTracker {
             return `
                 <div class="habit-item">
                     <div class="habit-content">
-                        <div class="habit-name">${this.escapeHtml(habit.icon)} ${this.escapeHtml(habit.name)}</div>
+                        <div class="habit-name">${this.escapeHtml(habit.name.startsWith(habit.icon) ? habit.name : `${habit.icon} ${habit.name}`)}</div>
                         <div class="habit-meta">
-                            ${this.escapeHtml(habit.category)} • ${this.escapeHtml(this._t(`form.${habit.frequency}`, habit.frequency))} • ${this.escapeHtml(this._t('form.goal', 'Goal'))}: ${Number(habit.goal) || 0}
+                            ${this.escapeHtml(this._t(`form.${habit.category}`, habit.category))} • ${this.escapeHtml(this._t(`form.${habit.frequency}`, habit.frequency))} • ${this.escapeHtml(this._t('form.goal', 'Goal'))}: ${Number(habit.goal) || 0}
                         </div>
                     </div>
                     <div class="habit-streak">
