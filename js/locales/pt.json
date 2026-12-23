@@ -118,5 +118,20 @@
     "a4": "Emblemas são ganhos automaticamente ao completar hábitos consistentemente.",
     "q5": "Este app é gratuito?",
     "a5": "Sim, todas as funcionalidades são completamente gratuitas."
+  },
+  "result": {
+    "kicker": "Plano de hoje",
+    "title": "Sua lista de hábitos está pronta",
+    "ready": "Seu plano inicial está pronto. Conclua uma ação hoje.",
+    "complete": "{completed} de {total} hábitos concluídos hoje. Continue quando quiser.",
+    "stats": "Ver estatísticas",
+    "share": "Compartilhar"
+  },
+  "accessibility": {
+    "skipToMain": "Pular para o conteúdo principal"
+  },
+  "head": {
+    "title": "Rastreador de Hábitos | DopaBrain",
+    "description": "Rastreie seus hábitos e alcance seus objetivos. Visualize seu progresso diário e mantenha-se motivado."
   }
 }

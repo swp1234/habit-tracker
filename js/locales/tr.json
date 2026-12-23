@@ -118,5 +118,20 @@
     "a4": "Alışkanlıkları sürekli tamamladıkça rozetler otomatik kazanılır.",
     "q5": "Bu uygulama ücretsiz mi?",
     "a5": "Evet, tüm özellikler tamamen ücretsizdir."
+  },
+  "result": {
+    "kicker": "Bugünün planı",
+    "title": "Alışkanlık listen hazır",
+    "ready": "Başlangıç planın hazır. Bugün bir eylemi tamamla.",
+    "complete": "Bugün {total} alışkanlıktan {completed} tanesi tamamlandı. Hazır olunca devam et.",
+    "stats": "İstatistikleri gör",
+    "share": "Paylaş"
+  },
+  "accessibility": {
+    "skipToMain": "Ana içeriğe geç"
+  },
+  "head": {
+    "title": "Alışkanlık İzleyici | DopaBrain",
+    "description": "Alışkanlıklarınızı takip edin ve hedeflerinize ulaşın. Günlük ilerlemenizi görselleştirin ve motive kalın."
   }
 }

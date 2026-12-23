@@ -5,7 +5,7 @@
     <meta name="dateModified" content="2026-08-30">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#14233A">
-    <meta name="description" content="Private, browser-based habit tracker with daily check-ins, statistics, and a 12-language interface.">
+    <meta name="description" data-i18n="head.description" content="Private, browser-based habit tracker with daily check-ins, statistics, and a 12-language interface.">
     <meta name="keywords" content="습관, 추적기, 생산성, 목표, 습관 형성">
 
     <!-- AdSense -->
@@ -91,7 +91,7 @@
     }
     </script>
 
-    <title data-i18n="app.title">Habit Tracker</title>
+    <title data-i18n="head.title">Habit Tracker</title>
     <style>
         .social-share-section { text-align: center; margin: 16px 0 24px; padding: 0 16px; }
         .share-btn { min-height: 44px; background: var(--primary-color, #7c3aed); color: white; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; margin: 4px; transition: opacity 0.2s, transform 0.2s; }
@@ -266,7 +266,7 @@
         <!-- Social Share Section -->
         <div class="social-share-section">
             <button class="share-btn" onclick="shareApp()">
-                <span>🔗</span> <span data-i18n="share.button">Share</span>
+                <span>🔗</span> <span data-i18n="result.share">Share</span>
             </button>
             <button class="share-btn twitter-btn" onclick="shareTwitter()">
                 <span>𝕏</span> <span>Twitter</span>
@@ -388,5 +388,6 @@
 </div>
 
     <script src="/portal/js/cross-promo.js" defer></script>
+<script src="/portal/js/app-head.js" defer></script>
 </body>
 </html>

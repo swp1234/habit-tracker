@@ -118,5 +118,20 @@
     "a4": "Abzeichen werden automatisch verdient, wenn Sie Gewohnheiten konsequent abschließen.",
     "q5": "Ist diese App kostenlos?",
     "a5": "Ja, alle Funktionen sind völlig kostenlos."
+  },
+  "result": {
+    "kicker": "Plan für heute",
+    "title": "Deine Gewohnheitsliste ist bereit",
+    "ready": "Dein Startplan ist bereit. Erledige heute eine Aufgabe.",
+    "complete": "Heute {completed} von {total} Gewohnheiten erledigt. Mach weiter, wenn du bereit bist.",
+    "stats": "Statistik ansehen",
+    "share": "Teilen"
+  },
+  "accessibility": {
+    "skipToMain": "Zum Hauptinhalt springen"
+  },
+  "head": {
+    "title": "Gewohnheits-Tracker | DopaBrain",
+    "description": "Verfolgen Sie Ihre Gewohnheiten und erreichen Sie Ihre Ziele. Visualisieren Sie Ihren täglichen Fortschritt und bleiben Sie motiviert."
   }
 }

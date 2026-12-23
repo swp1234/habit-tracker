@@ -118,5 +118,20 @@
     "a4": "Les badges sont gagnés automatiquement en complétant régulièrement vos habitudes.",
     "q5": "Cette application est-elle gratuite ?",
     "a5": "Oui, toutes les fonctionnalités sont entièrement gratuites."
+  },
+  "result": {
+    "kicker": "Plan du jour",
+    "title": "Votre liste d’habitudes est prête",
+    "ready": "Votre plan de départ est prêt. Faites une action aujourd’hui.",
+    "complete": "{completed} habitudes sur {total} terminées aujourd’hui. Continuez quand vous voulez.",
+    "stats": "Voir les statistiques",
+    "share": "Partager"
+  },
+  "accessibility": {
+    "skipToMain": "Aller au contenu principal"
+  },
+  "head": {
+    "title": "Suivi des Habitudes | DopaBrain",
+    "description": "Suivez vos habitudes et atteignez vos objectifs. Visualisez votre progression quotidienne et restez motivé."
   }
 }

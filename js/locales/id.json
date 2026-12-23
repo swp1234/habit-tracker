@@ -118,5 +118,20 @@
     "a4": "Lencana diperoleh otomatis saat menyelesaikan kebiasaan secara konsisten.",
     "q5": "Apakah aplikasi ini gratis?",
     "a5": "Ya, semua fitur sepenuhnya gratis."
+  },
+  "result": {
+    "kicker": "Rencana hari ini",
+    "title": "Daftar kebiasaanmu sudah siap",
+    "ready": "Rencana awalmu sudah siap. Selesaikan satu tindakan hari ini.",
+    "complete": "{completed} dari {total} kebiasaan selesai hari ini. Lanjutkan saat kamu siap.",
+    "stats": "Lihat statistik",
+    "share": "Bagikan"
+  },
+  "accessibility": {
+    "skipToMain": "Lewati ke konten utama"
+  },
+  "head": {
+    "title": "Pelacak Kebiasaan | DopaBrain",
+    "description": "Lacak kebiasaan Anda dan capai tujuan Anda. Visualisasikan kemajuan harian Anda dan tetap termotivasi."
   }
 }
