@@ -1574,3 +1574,7 @@ input:focus-visible,
         transition-duration: 0.01ms !important;
     }
 }
+
+[data-domain="rest"] .header { background: var(--t-bg); }
+html[data-domain="rest"] .dx-stage { width: min(42%, 170px); margin: 4px auto -6px; }
+[data-domain="rest"] .quote-section { background: none; border: 0; }
