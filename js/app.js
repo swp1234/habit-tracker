@@ -113,7 +113,7 @@ class HabitTracker {
         });
         document.getElementById('result-share-btn')?.addEventListener('click', () => {
             if (typeof shareApp === 'function') {
-                shareApp('result');
+                shareApp('result', document.getElementById('result-share-btn'));
             }
         });
 
@@ -988,8 +988,8 @@ class HabitTracker {
         // Create canvas from heatmap
         const canvas = document.createElement('canvas');
         const ctx = canvas.getContext('2d');
-        canvas.width = 500;
-        canvas.height = 200;
+        canvas.width = 1000;
+        canvas.height = 230;
 
         // Draw background
         ctx.fillStyle = '#0f0f23';
@@ -997,14 +997,12 @@ class HabitTracker {
 
         // Draw title
         ctx.fillStyle = '#2ecc71';
-        ctx.font = 'bold 20px Arial';
-        ctx.fillText('My Annual Habit Heatmap', 10, 30);
+        ctx.font = 'bold 32px Arial';
+        ctx.fillText(i18n.t('heatmap.title'), 23, 52, 950);
 
         // Draw heatmap simplified
-        const cellSize = 2;
-        const cellGap = 1;
-        let x = 10;
-        let y = 60;
+        const cellSize = 15;
+        const cellGap = 3;
 
         document.querySelectorAll('.heatmap-cell').forEach((cell, idx) => {
             const level = cell.className.match(/level\d|empty/)[0];
@@ -1013,26 +1011,14 @@ class HabitTracker {
                 case 'level3': ctx.fillStyle = '#27ae60'; break;
                 case 'level2': ctx.fillStyle = '#1f8e4d'; break;
                 case 'level1': ctx.fillStyle = '#186d3b'; break;
-                default: ctx.fillStyle = '#1a1a2e';
+                default: ctx.fillStyle = '#2b2b47';
             }
 
-            ctx.fillRect(x, y, cellSize, cellSize);
-            x += cellSize + cellGap;
-
-            if ((idx + 1) % 52 === 0) {
-                x = 10;
-                y += cellSize + cellGap;
-            }
+            // One column for each week, oldest on the left.
+            ctx.fillRect(23 + Math.floor(idx / 7) * (cellSize + cellGap), 80 + (idx % 7) * (cellSize + cellGap), cellSize, cellSize);
         });
 
-        // Download image
-        canvas.toBlob(blob => {
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'habit-heatmap.png';
-            a.click();
-        });
+        SaveShare.download(SaveShare.png(canvas), 'habit-heatmap.png');
     }
 
     /**
