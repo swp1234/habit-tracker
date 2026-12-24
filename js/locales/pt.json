@@ -86,12 +86,12 @@
   },
   "onboarding": {
     "title": "Bem-vindo! Veja como funciona",
-    "step1": "Toque no circulo para completar",
-    "step2": "Construa sua sequencia",
+    "step1": "Toque no círculo para completar",
+    "step2": "Construa sua sequência",
     "step3": "Acompanhe seu progresso",
     "tapHere": "Toque aqui!",
     "dismiss": "Entendi!",
-    "welcomeQuote": "Pequenos habitos criam grandes mudancas"
+    "welcomeQuote": "Pequenos hábitos criam grandes mudanças"
   },
   "related": {
     "title": "Explore mais",

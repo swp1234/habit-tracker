@@ -86,12 +86,12 @@
   },
   "onboarding": {
     "title": "Willkommen! So funktioniert es",
-    "step1": "Tippen Sie auf den Kreis zum Abschliessen",
+    "step1": "Tippen Sie auf den Kreis zum Abschließen",
     "step2": "Bauen Sie Ihre Serie auf",
     "step3": "Verfolgen Sie Ihren Fortschritt",
     "tapHere": "Hier tippen!",
     "dismiss": "Verstanden!",
-    "welcomeQuote": "Kleine Gewohnheiten schaffen grosse Veranderungen"
+    "welcomeQuote": "Kleine Gewohnheiten schaffen große Veranderungen"
   },
   "related": {
     "title": "Mehr entdecken",
