@@ -85,13 +85,13 @@
     "enterName": "Lütfen alışkanlık adını girin"
   },
   "onboarding": {
-    "title": "Hosgeldiniz! Nasil calistigini gosterelim",
-    "step1": "Daireye dokunarak tamamlayin",
-    "step2": "Seri rekorunuzu olusturun",
-    "step3": "Ilerlemenizi takip edin",
+    "title": "Hoş geldiniz! Nasıl çalıştığını gösterelim",
+    "step1": "Daireye dokunarak tamamlayın",
+    "step2": "Seri rekorunuzu oluşturun",
+    "step3": "İlerlemenizi takip edin",
     "tapHere": "Buraya dokunun!",
     "dismiss": "Anladim!",
-    "welcomeQuote": "Kucuk aliskanliklar buyuk degisimler yaratir"
+    "welcomeQuote": "Küçük alışkanlıklar büyük değişimler yaratır"
   },
   "related": {
     "title": "Daha fazla keşfet",

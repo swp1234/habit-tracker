@@ -1578,3 +1578,6 @@ input:focus-visible,
 [data-domain="rest"] .header { background: var(--t-bg); }
 html[data-domain="rest"] .dx-stage { width: min(42%, 170px); margin: 4px auto -6px; }
 [data-domain="rest"] .quote-section { background: none; border: 0; }
+
+/* 로더가 덮고 있는 동안 채워지는 내용은 그리지 않는다. 화면이 밀리지 않는다. */
+.app-loader:not(.hidden) ~ .app-container { visibility: hidden; }
