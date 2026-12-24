@@ -1,13 +1,13 @@
 {
   "meta": {
-    "description": "Verfolgen Sie Ihre Gewohnheiten und erreichen Sie Ihre Ziele. Visualisieren Sie Ihren täglichen Fortschritt und bleiben Sie motiviert."
+    "description": "Behalte deine Gewohnheiten im Blick und erreiche deine Ziele. Sieh deinen täglichen Fortschritt und bleib motiviert."
   },
   "app": {
     "title": "Gewohnheits-Tracker",
     "description": "Effizientes Tracking-Tool zum Aufbau besserer Gewohnheiten"
   },
   "header": {
-    "subtitle": "Bauen Sie jeden Tag bessere Gewohnheiten auf"
+    "subtitle": "Jeden Tag bessere Gewohnheiten aufbauen"
   },
   "nav": {
     "today": "Heute",
@@ -19,7 +19,7 @@
     "challenge": "Heutige Herausforderung",
     "completed": "Abgeschlossen",
     "rate": "Abschlussquote",
-    "emptyState": "Erstellen Sie Ihre erste Gewohnheit!",
+    "emptyState": "Leg deine erste Gewohnheit an!",
     "emptySubtitle": "Kleine Gewohnheiten schaffen große Veränderungen",
     "addHabit": "Gewohnheit Hinzufügen"
   },
@@ -28,7 +28,7 @@
     "add": "+ Gewohnheit Hinzufügen",
     "templates": "Schnellvorlagen",
     "myhabits": "Meine Gewohnheiten",
-    "empty": "Noch keine Gewohnheiten. Erstellen Sie Ihre erste Gewohnheit!"
+    "empty": "Noch keine Gewohnheiten. Leg deine erste Gewohnheit an!"
   },
   "stats": {
     "title": "Statistiken",
@@ -86,12 +86,12 @@
   },
   "onboarding": {
     "title": "Willkommen! So funktioniert es",
-    "step1": "Tippen Sie auf den Kreis zum Abschließen",
-    "step2": "Bauen Sie Ihre Serie auf",
-    "step3": "Verfolgen Sie Ihren Fortschritt",
+    "step1": "Tippe auf den Kreis, wenn du fertig bist",
+    "step2": "Bau deine Serie auf",
+    "step3": "Verfolge deinen Fortschritt",
     "tapHere": "Hier tippen!",
     "dismiss": "Verstanden!",
-    "welcomeQuote": "Kleine Gewohnheiten schaffen große Veranderungen"
+    "welcomeQuote": "Kleine Gewohnheiten schaffen große Veränderungen"
   },
   "related": {
     "title": "Mehr entdecken",
@@ -103,20 +103,20 @@
   },
   "about": {
     "title": "Über den Gewohnheitstracker",
-    "desc": "DopaBrain Gewohnheitstracker hilft Ihnen, bessere Gewohnheiten aufzubauen. Serien, Statistiken, motivierende Zitate und GitHub-Style Heatmap. Völlig kostenlos.",
-    "howTitle": "So verwenden Sie den Tracker",
-    "howDesc": "Erstellen Sie Gewohnheiten mit 'Gewohnheit hinzufügen' oder wählen Sie aus Schnellvorlagen. Haken Sie täglich erledigte ab."
+    "desc": "DopaBrain Gewohnheitstracker hilft dir, bessere Gewohnheiten aufzubauen. Serien, Statistiken, motivierende Zitate und GitHub-Style Heatmap. Völlig kostenlos.",
+    "howTitle": "So verwendest du den Tracker",
+    "howDesc": "Leg Gewohnheiten mit 'Gewohnheit hinzufügen' an oder nimm eine Schnellvorlage. Hake jeden Tag ab, was du geschafft hast."
   },
   "faq": {
     "title": "Häufig gestellte Fragen",
     "q1": "Wie viele Gewohnheiten kann ich hinzufügen?",
-    "a1": "Unbegrenzt. Fügen Sie so viele hinzu wie Sie möchten.",
+    "a1": "Unbegrenzt. Füge so viele hinzu, wie du möchtest.",
     "q2": "Was ist die Heatmap?",
     "a2": "Die Heatmap ist eine GitHub-Style-Jahresvisualisierung der Gewohnheitsintensität.",
     "q3": "Sind meine Daten sicher?",
     "a3": "Gewohnheitsnamen und Abschlussdaten bleiben in diesem Browser und werden nicht in Analyseereignisse aufgenommen.",
     "q4": "Wie verdiene ich Abzeichen?",
-    "a4": "Abzeichen werden automatisch verdient, wenn Sie Gewohnheiten konsequent abschließen.",
+    "a4": "Abzeichen werden automatisch verdient, wenn du Gewohnheiten regelmäßig abhakst.",
     "q5": "Ist diese App kostenlos?",
     "a5": "Ja, alle Funktionen sind völlig kostenlos."
   },
@@ -133,6 +133,6 @@
   },
   "head": {
     "title": "Gewohnheits-Tracker | DopaBrain",
-    "description": "Verfolgen Sie Ihre Gewohnheiten und erreichen Sie Ihre Ziele. Visualisieren Sie Ihren täglichen Fortschritt und bleiben Sie motiviert."
+    "description": "Behalte deine Gewohnheiten im Blick und erreiche deine Ziele. Sieh deinen täglichen Fortschritt und bleib motiviert."
   }
 }
