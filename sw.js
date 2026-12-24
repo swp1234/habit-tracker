@@ -1,4 +1,4 @@
-const CACHE_NAME = 'habit-tracker-v13-save-share';
+const CACHE_NAME = 'habit-tracker-v14-share-card';
 const ASSETS = [
     './', './index.html', './manifest.json', './css/style.css', './js/i18n.js', './js/app.js',
     './icon-192.svg', './icon-512.svg',
