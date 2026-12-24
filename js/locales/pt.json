@@ -98,7 +98,8 @@
     "routinePlanner": "Planejador de rotina",
     "pomodoroTimer": "Temporizador Pomodoro",
     "todoList": "Lista de tarefas",
-    "detoxTimer": "Temporizador detox"
+    "detoxTimer": "Temporizador detox",
+    "goalChart": "Criar Mandala de Metas"
   },
   "about": {
     "title": "Sobre o Rastreador de Hábitos",

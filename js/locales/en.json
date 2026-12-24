@@ -106,7 +106,8 @@
     "routinePlanner": "Routine Planner",
     "pomodoroTimer": "Pomodoro Timer",
     "todoList": "Todo List",
-    "detoxTimer": "Detox Timer"
+    "detoxTimer": "Detox Timer",
+    "goalChart": "Mandala Chart Maker"
   },
   "about": {
     "title": "About Habit Tracker",

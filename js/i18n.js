@@ -109,6 +109,8 @@ class I18n {
      * Update all UI text based on current language
      */
     updateUI() {
+        const goalChart = document.getElementById('goal-chart-link');
+        if (goalChart) goalChart.href = `/portal/tools/${this.currentLang === 'en' ? '' : `${this.currentLang}/`}mandala-chart.html`;
         document.querySelectorAll('[data-i18n]').forEach(element => {
             const key = element.getAttribute('data-i18n');
             const translation = this.t(key);

@@ -98,7 +98,8 @@
     "routinePlanner": "ルーティンプランナー",
     "pomodoroTimer": "ポモドーロタイマー",
     "todoList": "ToDoリスト",
-    "detoxTimer": "デトックスタイマー"
+    "detoxTimer": "デトックスタイマー",
+    "goalChart": "9×9 目標達成シート作成"
   },
   "about": {
     "title": "習慣トラッカーについて",

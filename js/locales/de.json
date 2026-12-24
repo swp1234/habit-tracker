@@ -98,7 +98,8 @@
     "routinePlanner": "Routineplaner",
     "pomodoroTimer": "Pomodoro-Timer",
     "todoList": "Aufgabenliste",
-    "detoxTimer": "Detox-Timer"
+    "detoxTimer": "Detox-Timer",
+    "goalChart": "Mandala-Chart erstellen"
   },
   "about": {
     "title": "Über den Gewohnheitstracker",
