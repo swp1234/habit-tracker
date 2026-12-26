@@ -579,7 +579,6 @@ class HabitTracker {
         const authorEl = document.getElementById('quote-author');
         if (quoteEl) {
             quoteEl.textContent = this._t('onboarding.welcomeQuote', 'Small habits create big changes');
-            quoteEl.style.fontSize = '1.3rem';
         }
         if (authorEl) {
             authorEl.textContent = this._t('header.subtitle', 'Build better habits daily');
@@ -618,6 +617,19 @@ class HabitTracker {
     }
 
     /**
+     * The last seven days of one habit, today at the end
+     */
+    weekStrip(habitId) {
+        const lang = document.documentElement.lang || 'en';
+        const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return d; });
+        return `<ul class="week-strip">${days.map(day => {
+            const done = Boolean(this.completions[`${habitId}_${this.getDateString(day)}`]);
+            const label = day.toLocaleDateString(lang, { weekday: 'long' });
+            return `<li class="${done ? 'done' : ''}"><span class="visually-hidden">${label}${done ? ' ✓' : ''}</span><span aria-hidden="true">${day.toLocaleDateString(lang, { weekday: 'narrow' })}</span></li>`;
+        }).join('')}</ul>`;
+    }
+
+    /**
      * Render TODAY tab
      */
     renderTodayTab() {
@@ -644,21 +656,7 @@ class HabitTracker {
         if (showOnboarding && !hasAnyCompletion) {
             welcomeHtml = `
                 <div class="welcome-banner" id="welcome-banner">
-                    <div class="welcome-banner-title">${this._t('onboarding.title', 'Welcome! Here\'s how it works')}</div>
-                    <div class="welcome-banner-steps">
-                        <div class="welcome-step">
-                            <div class="welcome-step-num">1</div>
-                            <div class="welcome-step-text">${this._t('onboarding.step1', 'Tap the circle to complete')}</div>
-                        </div>
-                        <div class="welcome-step">
-                            <div class="welcome-step-num">2</div>
-                            <div class="welcome-step-text">${this._t('onboarding.step2', 'Build your streak')}</div>
-                        </div>
-                        <div class="welcome-step">
-                            <div class="welcome-step-num">3</div>
-                            <div class="welcome-step-text">${this._t('onboarding.step3', 'Track your progress')}</div>
-                        </div>
-                    </div>
+                    <p>${this._t('onboarding.step1', 'Tap the circle to complete')}</p>
                     <button class="welcome-dismiss" onclick="app.dismissWelcome()">${this._t('onboarding.dismiss', 'Got it!')}</button>
                 </div>`;
         }
@@ -670,10 +668,9 @@ class HabitTracker {
             // Highlight first uncompleted checkbox for onboarding
             const isFirstUncompleted = showOnboarding && !hasAnyCompletion && !isCompleted && index === 0;
             const checkboxClass = `habit-checkbox ${isCompleted ? 'checked' : ''} ${isFirstUncompleted ? 'onboarding-highlight' : ''}`;
-            const tooltipAttr = isFirstUncompleted ? `class="onboarding-tooltip" data-tooltip="${this._t('onboarding.tapHere', 'Tap here!')}"` : '';
 
             return `
-                <div class="habit-item ${isCompleted ? 'completed' : ''}" ${tooltipAttr}>
+                <div class="habit-item ${isCompleted ? 'completed' : ''}">
                     <button class="${checkboxClass}"
                             onclick="app.toggleHabitCompletion('${habit.id}')"
                             aria-label="Toggle habit completion">
@@ -682,6 +679,7 @@ class HabitTracker {
                     <div class="habit-content">
                         <div class="habit-name">${this.escapeHtml(habit.name.startsWith(habit.icon) ? habit.name : `${habit.icon} ${habit.name}`)}</div>
                         <div class="habit-meta">${this._t(`form.${habit.category}`, habit.category)} • ${this._t(`form.${habit.frequency}`, habit.frequency)}</div>
+                        ${this.weekStrip(habit.id)}
                     </div>
                     <div class="habit-streak">
                         ${streak > 0 ? `🔥 ${streak}` : ''}

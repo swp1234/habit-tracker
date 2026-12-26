@@ -77,7 +77,7 @@
     "streak100": "Racha de 100 Días",
     "early": "Madrugador",
     "consistent": "Desafiante Consistente",
-    "allstar": "Estrella Americana"
+    "allstar": "Superestrella"
   },
   "habit": {
     "placeholder": "Ej: Ejercicio matutino",
@@ -85,13 +85,13 @@
     "enterName": "Por favor ingresa el nombre del hábito"
   },
   "onboarding": {
-    "title": "Bienvenido! Asi es como funciona",
-    "step1": "Toca el circulo para completar",
+    "title": "¡Te damos la bienvenida! Así funciona",
+    "step1": "Toca el círculo para completar",
     "step2": "Construye tu racha",
     "step3": "Sigue tu progreso",
     "tapHere": "¡Toca aquí!",
-    "dismiss": "Entendido!",
-    "welcomeQuote": "Pequenos habitos crean grandes cambios"
+    "dismiss": "¡Entendido!",
+    "welcomeQuote": "Pequeños hábitos crean grandes cambios"
   },
   "related": {
     "title": "Explora más",

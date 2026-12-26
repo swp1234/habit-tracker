@@ -85,13 +85,13 @@
     "enterName": "Veuillez saisir le nom de l'habitude"
   },
   "onboarding": {
-    "title": "Bienvenue ! Voici comment ca marche",
+    "title": "Bienvenue ! Voici comment ça marche",
     "step1": "Appuyez sur le cercle pour terminer",
-    "step2": "Construisez votre serie",
-    "step3": "Suivez vos progres",
+    "step2": "Construisez votre série",
+    "step3": "Suivez vos progrès",
     "tapHere": "Appuyez ici !",
     "dismiss": "Compris !",
-    "welcomeQuote": "Les petites habitudes creent de grands changements"
+    "welcomeQuote": "Les petites habitudes créent de grands changements"
   },
   "related": {
     "title": "À découvrir",

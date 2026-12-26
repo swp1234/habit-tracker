@@ -1581,3 +1581,31 @@ html[data-domain="rest"] .dx-stage { width: min(42%, 170px); margin: 4px auto -6
 
 /* 로더가 덮고 있는 동안 채워지는 내용은 그리지 않는다. 화면이 밀리지 않는다. */
 .app-loader:not(.hidden) ~ .app-container { visibility: hidden; }
+
+/* First screen: the list comes first. "body" makes this stronger than the shared rule, which loads later. */
+html[data-domain="rest"] body .dx-stage { width: 128px; margin: 4px auto 0; }
+.quote-section { margin: 0 16px 8px; padding: 0; }
+.quote-section .daily-quote { margin: 0; font-size: 16px; font-style: normal; }
+.quote-section .quote-author { display: none; }
+.welcome-banner { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; padding: 4px 4px 4px 16px; text-align: start; }
+.welcome-banner p { margin: 0; font-size: 15px; }
+.welcome-banner .welcome-dismiss { flex: none; min-height: 44px; margin: 0; padding: 0 12px; }
+.today-header { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 8px; }
+.today-header h2 { flex: 1 1 96px; min-width: 0; overflow-wrap: anywhere; }
+.today-header .btn-add-habit { width: auto; margin: 0; }
+.completion-stats { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.completion-stats .stat-box { padding: 12px 8px; }
+.week-strip { display: flex; gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; }
+.week-strip li { position: relative; display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--t-line-strong); border-radius: 50%; font-size: 12px; line-height: 1; }
+.week-strip li.done { border-color: var(--primary); background: var(--primary); color: var(--t-on-accent); font-weight: 700; }
+.week-strip li:last-child { outline: 2px solid var(--primary); outline-offset: 1px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tabs { background: none; border: 0; }
+.habit-item { flex-wrap: nowrap; gap: 12px; padding: 16px; }
+.habit-item .habit-content { min-width: 0; overflow-wrap: anywhere; }
+.habit-item.completed { opacity: 1; }
+@media (max-width: 360px) { .week-strip { gap: 2px; } .habit-item { padding: 12px; } }
+.tab-btn.active::after { display: none; }
+.tabs { flex-wrap: wrap; }
+.week-strip li { flex: 0 1 24px; min-width: 0; height: auto; aspect-ratio: 1; }
+.habit-item:hover { transform: none; }
