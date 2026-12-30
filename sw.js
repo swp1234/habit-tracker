@@ -1,4 +1,4 @@
-const CACHE_NAME = 'habit-tracker-v17-offline';
+const CACHE_NAME = 'habit-tracker-v18-text';
 const ASSETS = [
     './', './index.html', './manifest.json', './css/style.css', './js/i18n.js', './js/app.js',
     './icon-192.svg', './icon-512.svg',
